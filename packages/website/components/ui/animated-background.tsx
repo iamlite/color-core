@@ -18,25 +18,21 @@ interface Light {
   direction: number
 }
 
+const createLight = (color: Color, id: number): Light => ({
+  id,
+  x: Math.random() * 100,
+  y: Math.random() * 100,
+  size: Math.random() * 27 + 3,
+  color: color.adjustLightness(Math.random() * 40 - 20).toString(),
+  speed: Math.random() * 0.1 + 0.05,
+  direction: Math.random() * Math.PI * 2
+})
+
 export const AnimatedBackground: React.FC<AnimatedBackgroundProps> = ({ color, lightCount = 30 }) => {
-  const [lights, setLights] = useState<Light[]>([])
-  const lightsRef = useRef<Light[]>([])
+  const [lights, setLights] = useState<Light[]>(() => Array.from({ length: lightCount }, (_, i) => createLight(color, i)))
+  const lightsRef = useRef<Light[]>(lights)
 
   useEffect(() => {
-    const createLight = (id: number): Light => ({
-      id,
-      x: Math.random() * 100,
-      y: Math.random() * 100,
-      size: Math.random() * 27 + 3,
-      color: color.adjustLightness(Math.random() * 40 - 20).toString(),
-      speed: Math.random() * 0.1 + 0.05,
-      direction: Math.random() * Math.PI * 2
-    })
-
-    const initialLights = Array.from({ length: lightCount }, (_, i) => createLight(i))
-    setLights(initialLights)
-    lightsRef.current = initialLights
-
     const intervalId = setInterval(() => {
       lightsRef.current = lightsRef.current.map(light => {
         let newX = light.x + Math.cos(light.direction) * light.speed
@@ -63,7 +59,7 @@ export const AnimatedBackground: React.FC<AnimatedBackgroundProps> = ({ color, l
     }, 50)
 
     return () => clearInterval(intervalId)
-  }, [color, lightCount])
+  }, [])
 
   return (
     <>

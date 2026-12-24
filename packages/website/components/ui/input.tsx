@@ -35,7 +35,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           inputMode={type === 'number' ? 'numeric' : undefined}
           pattern={type === 'number' ? '[0-9]*' : undefined}
           className={cn(
-            'flex h-10 rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
+            'flex h-10 rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
             type === 'number' && 'pr-8 w-20',
             type !== 'number' && 'w-full',
             className
@@ -49,14 +49,14 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           <div className='absolute right-0 top-0 h-full flex flex-col'>
             <button
               type='button'
-              className='flex items-center justify-center h-1/2 w-8 text-gray-500 hover:text-gray-700 focus:outline-none'
+              className='flex items-center justify-center h-1/2 w-8 text-gray-500 hover:text-gray-700 focus:outline-hidden'
               onClick={() => adjustValue(1)}
               tabIndex={-1}>
               <ChevronUp className='h-4 w-4' />
             </button>
             <button
               type='button'
-              className='flex items-center justify-center h-1/2 w-8 text-gray-500 hover:text-gray-700 focus:outline-none'
+              className='flex items-center justify-center h-1/2 w-8 text-gray-500 hover:text-gray-700 focus:outline-hidden'
               onClick={() => adjustValue(-1)}
               tabIndex={-1}>
               <ChevronDown className='h-4 w-4' />

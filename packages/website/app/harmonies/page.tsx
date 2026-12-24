@@ -14,7 +14,7 @@ const ColorSection: React.FC<ColorSectionProps> = ({ title, colors }) => (
   <Card className='flex items-stretch h-full'>
     <CardContent className='flex flex-col justify-center w-full py-4'>
       <div className='flex flex-row items-center w-full'>
-        <p className='flex-shrink-0 mr-4 text-sm'>{title}</p>
+        <p className='shrink-0 mr-4 text-sm'>{title}</p>
         <div className='flex flex-row justify-end flex-grow'>
           {colors.map((color, index) => (
             <ColorSwatch key={index} color={color} />

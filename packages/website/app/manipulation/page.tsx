@@ -4,7 +4,7 @@ import { useColor } from '@/components/context/color-context'
 import { Button, Card, CardContent, CardHeader, Slider } from '@/components/ui'
 import ColorInput from '@/components/ui/color-input'
 import { Color } from 'color-core'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 const ManipulationSection = () => {
   const { color, setColor } = useColor()
@@ -12,13 +12,14 @@ const ManipulationSection = () => {
   const [saturationAmount, setSaturationAmount] = useState(100)
   const [hueAmount, setHueAmount] = useState(0)
 
-  useEffect(() => {
+  const [prevColor, setPrevColor] = useState(color)
+  if (color !== prevColor) {
     const hsl = color.toHsl()
-
+    setPrevColor(color)
     setLightnessAmount(hsl.l)
     setSaturationAmount(hsl.s)
     setHueAmount(hsl.h)
-  }, [color])
+  }
 
   const handleSliderChange =
     (setter: React.Dispatch<React.SetStateAction<number>>, hslKey: 'h' | 's' | 'l') => (value: number | number[]) => {

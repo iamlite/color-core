@@ -4,7 +4,7 @@ import { useColor } from '@/components/context/color-context'
 import { Input } from '@/components/ui/input'
 import { Color } from 'color-core'
 import { SwatchBook } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 interface ColorInputProps {
   color?: Color
@@ -19,9 +19,11 @@ export default function ColorInput({ color: propColor, onColorChange: propOnColo
   const color = propColor || contextColor.color
   const setColor = propOnColorChange || contextColor.setColor
 
-  useEffect(() => {
+  const [prevColor, setPrevColor] = useState(color)
+  if (color !== prevColor) {
+    setPrevColor(color)
     setInputValue(color.toHex())
-  }, [color])
+  }
 
   const handleInputChange = (newColorValue: string) => {
     setInputValue(newColorValue)

@@ -1,17 +1,32 @@
 {
   "compilerOptions": {
-    "target": "es5",
-    "module": "commonjs",
-    "lib": ["dom", "es2015"],
-    "jsx": "react",
+    "target": "ES2022",
+    "module": "Node16",
+    "lib": [
+      "dom",
+      "ES2022"
+    ],
+    "jsx": "react-jsx",
     "declaration": true,
     "outDir": "./dist",
+    "rootDir": "./src",
     "strict": true,
     "esModuleInterop": true,
-    "moduleResolution": "node"
+    "moduleResolution": "node16",
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "types": [
+      "jest",
+      "node"
+    ]
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx", "src/.color.ts"],
-  "exclude": ["**/*.test.ts", "**/*.test.tsx", "**/__tests__/*"],
-  "typeRoots": ["../node_modules/@types", "./node_modules/@types", "../node_modules/@testing-library"],
-  "types": ["jest", "jest-dom"]
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx"
+  ],
+  "exclude": [
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "**/__tests__/*"
+  ]
 }

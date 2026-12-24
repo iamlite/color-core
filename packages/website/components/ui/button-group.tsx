@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 import { cva, type VariantProps } from 'class-variance-authority'
 import * as React from 'react'
 
-const buttonGroupVariants = cva('inline-flex rounded-md shadow-sm', {
+const buttonGroupVariants = cva('inline-flex rounded-md shadow-xs', {
   variants: {
     variant: {
       default: 'bg-primary',

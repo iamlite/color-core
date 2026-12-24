@@ -1,7 +1,8 @@
 import { colorPairs, TwitterSize as size, TwitterAlt } from '@/lib/vars'
 import { ImageResponse } from 'next/og'
+import { readFile } from 'node:fs/promises'
 
-export const runtime = 'edge'
+export const runtime = 'nodejs'
 
 export const alt = TwitterAlt
 
@@ -82,7 +83,7 @@ export default async function Image() {
       fonts: [
         {
           name: 'Inter',
-          data: await fetch(new URL('../lib/fonts/Inter-Bold.ttf', import.meta.url)).then(res => res.arrayBuffer()),
+          data: await readFile(new URL('../lib/fonts/Inter-Bold.ttf', import.meta.url)),
           weight: 700,
           style: 'normal'
         }

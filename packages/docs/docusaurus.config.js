@@ -8,7 +8,11 @@ module.exports = {
   url: 'https://docs.color-core.com',
   baseUrl: '/',
   onBrokenLinks: 'throw',
-  onBrokenMarkdownLinks: 'warn',
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: 'warn'
+    }
+  },
   favicon: 'img/favicon.ico',
   organizationName: 'iamlite',
   projectName: 'color-core-docs',
@@ -20,7 +24,7 @@ module.exports = {
       {
         entryPoints: ['../color-core/src/index.ts'],
         tsconfig: './tsconfig.json',
-        out: '/docs',
+        out: './docs',
         plugin: ['typedoc-plugin-markdown'],
         readme: 'none',
         cleanOutputDir: true,

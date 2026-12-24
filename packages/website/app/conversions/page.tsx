@@ -3,13 +3,12 @@ import { useColor } from '@/components/context/color-context'
 import { Button, Card, CardContent, CardHeader, Input, Snippet } from '@/components/ui'
 import { motion } from 'framer-motion'
 import { Info } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useMemo, useState } from 'react'
 import ColorInput from '../../components/ui/color-input'
 
 export default function ConversionsPage() {
   const { color } = useColor()
   const [decimals, setDecimals] = useState(2)
-  const [conversions, setConversions] = useState<Record<string, Record<string, string | number>>>({})
   const [showTips, setShowTips] = useState(false)
 
   const formatColorValue = (value: unknown): Record<string, string | number> => {
@@ -31,33 +30,32 @@ export default function ConversionsPage() {
     return {}
   }
 
-  useEffect(() => {
-    if (color) {
-      const newConversions: Record<string, Record<string, string | number>> = {
-        RGB: formatColorValue(color.toRgb()),
-        SRGB: formatColorValue(color.toSrgb()),
-        AdobeRGB: formatColorValue(color.toAdobeRGB()),
-        HEX: formatColorValue(color.toHex()),
-        HSL: formatColorValue(color.toHsl()),
-        HSV: formatColorValue(color.toHsv()),
-        HSI: formatColorValue(color.toHsi()),
-        HWB: formatColorValue(color.toHwb()),
-        'LAB D65': formatColorValue(color.toLab()),
-        'LAB D50': formatColorValue(color.toLabD50()),
-        'XYZ D65': formatColorValue(color.toXyz()),
-        'XYZ D50': formatColorValue(color.toXyzD50()),
-        LCH: formatColorValue(color.toLch()),
-        YUV: formatColorValue(color.toYuv()),
-        OKLAB: formatColorValue(color.toOklab()),
-        OKLCH: formatColorValue(color.toOklch()),
-        HPLuv: formatColorValue(color.toHPLuv()),
-        HSLuv: formatColorValue(color.toHSLuv()),
-        CIELuv: formatColorValue(color.toCIELuv()),
-        CIExyY: formatColorValue(color.toCIExyY()),
-        CMYK: formatColorValue(color.toCmyk())
-      }
-      setConversions(newConversions)
+  const conversions = useMemo((): Record<string, Record<string, string | number>> => {
+    if (!color) return {}
+    return {
+      RGB: formatColorValue(color.toRgb()),
+      SRGB: formatColorValue(color.toSrgb()),
+      AdobeRGB: formatColorValue(color.toAdobeRGB()),
+      HEX: formatColorValue(color.toHex()),
+      HSL: formatColorValue(color.toHsl()),
+      HSV: formatColorValue(color.toHsv()),
+      HSI: formatColorValue(color.toHsi()),
+      HWB: formatColorValue(color.toHwb()),
+      'LAB D65': formatColorValue(color.toLab()),
+      'LAB D50': formatColorValue(color.toLabD50()),
+      'XYZ D65': formatColorValue(color.toXyz()),
+      'XYZ D50': formatColorValue(color.toXyzD50()),
+      LCH: formatColorValue(color.toLch()),
+      YUV: formatColorValue(color.toYuv()),
+      OKLAB: formatColorValue(color.toOklab()),
+      OKLCH: formatColorValue(color.toOklch()),
+      HPLuv: formatColorValue(color.toHPLuv()),
+      HSLuv: formatColorValue(color.toHSLuv()),
+      CIELuv: formatColorValue(color.toCIELuv()),
+      CIExyY: formatColorValue(color.toCIExyY()),
+      CMYK: formatColorValue(color.toCmyk())
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [color, decimals])
 
   if (!color) {

@@ -1,6 +1,6 @@
 import { useTheme } from 'next-themes'
 import Image from 'next/image'
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 
 /**
  * Props for the ThemeAwareLogo component.
@@ -39,7 +39,7 @@ const ThemeAwareLogo: React.FC<ThemeAwareLogoProps> = ({
   containerStyle = {}
 }) => {
   const { theme, resolvedTheme } = useTheme()
-  const [logoSrc, setLogoSrc] = useState(lightSrc)
+  const logoSrc = resolvedTheme === 'dark' || theme === 'dark' ? darkSrc : lightSrc
 
   /**
    * Calculate the height based on the original aspect ratio if not provided.
@@ -51,11 +51,6 @@ const ThemeAwareLogo: React.FC<ThemeAwareLogoProps> = ({
 
     return Math.round(width / aspectRatio)
   }
-
-  useEffect(() => {
-    // Update logo source when theme changes or on initial load
-    setLogoSrc(resolvedTheme === 'dark' || theme === 'dark' ? darkSrc : lightSrc)
-  }, [theme, resolvedTheme, lightSrc, darkSrc])
 
   return (
     <div

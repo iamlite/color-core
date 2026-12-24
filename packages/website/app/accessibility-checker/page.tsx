@@ -17,36 +17,29 @@ import {
 import ColorInput from '@/components/ui/color-input'
 import { Color } from 'color-core'
 import { ArrowUpDown } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useMemo, useState } from 'react'
 
 export default function AccessibilityDemo() {
   const { color, setColor } = useColor()
   const [foreground, setForeground] = useState(new Color(color.toHex()))
   const [background, setBackground] = useState(new Color('#303030'))
-  const [results, setResults] = useState<any>(null)
 
-  const checkAccessibility = () => {
-    const luminance1 = foreground.getRelativeLuminance()
-    const luminance2 = background.getRelativeLuminance()
-    const contrastRatio = foreground.getContrastRatio(background)
-    const wcagNormal = foreground.getWCAGCompliance(background, 'Normal')
-    const wcagLarge = foreground.getWCAGCompliance(background, 'Large')
-    setResults({
-      luminance1,
-      luminance2,
-      contrastRatio,
-      wcagNormal,
-      wcagLarge
-    })
-  }
+  const results = useMemo(
+    () => ({
+      luminance1: foreground.getRelativeLuminance(),
+      luminance2: background.getRelativeLuminance(),
+      contrastRatio: foreground.getContrastRatio(background),
+      wcagNormal: foreground.getWCAGCompliance(background, 'Normal'),
+      wcagLarge: foreground.getWCAGCompliance(background, 'Large')
+    }),
+    [foreground, background]
+  )
 
-  useEffect(() => {
-    checkAccessibility()
-  }, [foreground, background])
-
-  useEffect(() => {
+  const [prevColor, setPrevColor] = useState(color)
+  if (color !== prevColor) {
+    setPrevColor(color)
     setForeground(new Color(color.toHex()))
-  }, [color])
+  }
 
   const handleForegroundChange = (newColor: Color) => {
     setForeground(newColor)
@@ -63,13 +56,11 @@ export default function AccessibilityDemo() {
   const resetColors = () => {
     handleForegroundChange(new Color('#94e3fe'))
     setBackground(new Color('#202020'))
-    setResults(null)
   }
 
   const bwReset = () => {
     handleForegroundChange(new Color('#FFFFFF'))
     setBackground(new Color('#202020'))
-    setResults(null)
   }
 
   const getColorForValue = (value: string) => {
@@ -152,7 +143,7 @@ export default function AccessibilityDemo() {
             <div className='flex items-center justify-center my-4'>
               <Separator className='mx-5 my-4' />
               <Button size='icon' onClick={flipColors} variant='outline'>
-                <ArrowUpDown className='flex-shrink-0 pointer-events-none text-default-900' />
+                <ArrowUpDown className='shrink-0 pointer-events-none text-default-900' />
               </Button>
               <Separator className='mx-5 my-4' />
             </div>

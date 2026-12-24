@@ -21,42 +21,78 @@ interface ColorContextProviderProps {
 
 const LOCAL_STORAGE_KEY = 'savedColor'
 
-export function ColorContextProvider({ children, className, initialColor = '#94e3fe' }: ColorContextProviderProps) {
-  const [isClient, setIsClient] = useState(false)
-  const [color, setColor] = useState(() => new Color(initialColor))
+function subscribeToStorage(onStoreChange: () => void) {
+  window.addEventListener('storage', onStoreChange)
+  return () => window.removeEventListener('storage', onStoreChange)
+}
 
-  useEffect(() => {
-    setIsClient(true)
-    const savedColor = localStorage.getItem(LOCAL_STORAGE_KEY)
+function getSavedColor() {
+  return localStorage.getItem(LOCAL_STORAGE_KEY)
+}
+
+function getServerSavedColor() {
+  return null
+}
+
+function subscribeToNothing() {
+  return () => {}
+}
+
+export function ColorContextProvider({ children, className, initialColor = '#94e3fe' }: ColorContextProviderProps) {
+  const isClient = React.useSyncExternalStore(subscribeToNothing, () => true, () => false)
+  const savedColor = React.useSyncExternalStore(subscribeToStorage, getSavedColor, getServerSavedColor)
+  const [colorOverride, setColorOverride] = useState<Color | null>(null)
+
+  const color = React.useMemo(() => {
+    if (colorOverride) return colorOverride
     if (savedColor) {
       try {
-        setColor(new Color(savedColor))
+        return new Color(savedColor)
       } catch (error) {
         console.error('Error parsing saved color:', error)
       }
     }
-  }, [])
+    return new Color(initialColor)
+  }, [colorOverride, savedColor, initialColor])
+
+  const setColor: React.Dispatch<React.SetStateAction<Color>> = React.useCallback(
+    action => {
+      setColorOverride(prev => {
+        const current =
+          prev ??
+          (() => {
+            try {
+              return savedColor ? new Color(savedColor) : new Color(initialColor)
+            } catch {
+              return new Color(initialColor)
+            }
+          })()
+        return typeof action === 'function' ? (action as (prev: Color) => Color)(current) : action
+      })
+    },
+    [savedColor, initialColor]
+  )
 
   useEffect(() => {
-    if (isClient) {
-      localStorage.setItem(LOCAL_STORAGE_KEY, color.toHex())
+    if (isClient && colorOverride) {
+      localStorage.setItem(LOCAL_STORAGE_KEY, colorOverride.toHex())
     }
-  }, [color, isClient])
+  }, [colorOverride, isClient])
 
-  const updateViewportColor = () => {
+  const updateViewportColor = React.useCallback(() => {
     if (isClient) {
       const metaThemeColor = document.querySelector('meta[name=theme-color]')
       if (metaThemeColor) {
         metaThemeColor.setAttribute('content', color.toHex())
       }
     }
-  }
+  }, [color, isClient])
 
   useEffect(() => {
     if (isClient) {
       updateViewportColor()
     }
-  }, [color, isClient])
+  }, [isClient, updateViewportColor])
 
   const contextValue = React.useMemo(
     () => ({
@@ -64,12 +100,12 @@ export function ColorContextProvider({ children, className, initialColor = '#94e
       setColor,
       updateViewportColor
     }),
-    [color]
+    [color, setColor, updateViewportColor]
   )
 
   return (
     <ColorContext.Provider value={contextValue}>
-      {isClient && <AnimatedBackground color={color} lightCount={30} />}
+      {isClient && <AnimatedBackground key={color.toHex()} color={color} lightCount={30} />}
       {children}
     </ColorContext.Provider>
   )

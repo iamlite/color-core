@@ -1,6 +1,7 @@
 import { colorPairs, OgAlt, OGSize as size } from '@/lib/vars'
 import { ImageResponse } from 'next/og'
-export const runtime = 'edge'
+import { readFile } from 'node:fs/promises'
+export const runtime = 'nodejs'
 
 export const alt = OgAlt
 
@@ -81,7 +82,7 @@ export default async function Image() {
       fonts: [
         {
           name: 'Inter',
-          data: await fetch(new URL('../lib/fonts/Inter-Bold.ttf', import.meta.url)).then(res => res.arrayBuffer()),
+          data: await readFile(new URL('../lib/fonts/Inter-Bold.ttf', import.meta.url)),
           weight: 700,
           style: 'normal'
         }

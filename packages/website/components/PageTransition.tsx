@@ -6,12 +6,18 @@ import React, { useEffect, useState } from 'react'
 const PageTransition: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const pathname = usePathname()
   const [isTransitioning, setIsTransitioning] = useState(false)
+  const [prevPathname, setPrevPathname] = useState(pathname)
+
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname)
+    setIsTransitioning(true)
+  }
 
   useEffect(() => {
-    setIsTransitioning(true)
+    if (!isTransitioning) return
     const timer = setTimeout(() => setIsTransitioning(false), 500) // Adjust timing as needed
     return () => clearTimeout(timer)
-  }, [pathname])
+  }, [isTransitioning])
 
   return (
     <div className='page-container'>
