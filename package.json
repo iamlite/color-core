@@ -46,6 +46,15 @@
     "typedoc": "^0.28.20",
     "typescript": "^6.0.3"
   },
+  "resolutions": {
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2",
+    "parse5": "^8.1.1",
+    "serialize-javascript": "^7.1.6",
+    "tinypool": "^2.2.0",
+    "uuid": "^11.1.1",
+    "websocket-driver": "^0.8.3"
+  },
   "author": "Tariel Davidashvili <hello@tariel.me> (http://tarieldavids.co/)",
   "license": "MIT",
   "repository": {
