@@ -44,7 +44,7 @@
     "prettier": "^3.10.3",
     "rimraf": "^6.1.6",
     "typedoc": "^0.28.20",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   },
   "resolutions": {
     "css-what": "^8.1.0",
