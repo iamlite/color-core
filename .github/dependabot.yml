@@ -12,8 +12,6 @@ updates:
   - dependency-name: "eslint"
     versions: [">= 9.0.0"]
   versioning-strategy: auto
-  assignees:
-  - "iamlite"
 
 - package-ecosystem: "npm"
   directory: "/packages/color-core"
@@ -24,8 +22,6 @@ updates:
       patterns:
       - "*"
   versioning-strategy: auto
-  assignees:
-  - "iamlite"
 
 - package-ecosystem: "npm"
   directory: "/packages/website"
@@ -36,8 +32,6 @@ updates:
       patterns:
       - "*"
   versioning-strategy: auto
-  assignees:
-  - "iamlite"
 
 - package-ecosystem: "npm"
   directory: "/packages/docs"
@@ -48,5 +42,3 @@ updates:
       patterns:
       - "*"
   versioning-strategy: auto
-  assignees:
-  - "iamlite"
